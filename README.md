@@ -36,14 +36,19 @@ A smarter drag-and-drop script (`mpv-drag-drop.lua`, **v2.0.0**) for **mpv**. Dr
 Works out of the box, but you can customize defaults in `script-opts/mpv-drag-drop.conf`:
 
 ```ini
-preferred_langs=                 # Empty = automatically uses mpv --slang
-only_matching_episode_subs=yes   # Load only matching episode from season packs
-audio_drop_as_track=no           # yes = attach audio on normal drop (no = Alt+Drop only)
-uosc_integration=yes             # Auto-flash uosc controls & open menu when ambiguous
+# Empty = automatically uses mpv --slang
+preferred_langs=
+# Load only matching episode from season packs
+only_matching_episode_subs=yes
+# yes = attach audio on normal drop (no = Alt+Drop only)
+audio_drop_as_track=no
+# Auto-flash uosc controls & open menu when ambiguous
+uosc_integration=yes
 uosc_open_sub_menu_on_multi=yes
 show_osd=yes
 osd_duration=2.5
-use_emojis=yes                   # no = plain ASCII tags ([ZIP], [SUB], [MAGNET])
+# no = plain ASCII tags ([ZIP], [SUB], [MAGNET])
+use_emojis=yes
 clean_temp_on_shutdown=yes
 companion_integrations=yes
 ```

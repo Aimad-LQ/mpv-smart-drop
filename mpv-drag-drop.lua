@@ -394,14 +394,6 @@ local function uosc_flash(elements)
 	end
 end
 
-local function is_torrent_session_active()
-	if not opts.companion_integrations then
-		return false
-	end
-	local uid = mp.get_property("user-data/torrent-manager/active-uid", "")
-	return uid ~= nil and uid ~= ""
-end
-
 local function emit_companion_msg(...)
 	if opts.companion_integrations then
 		mp.commandv("script-message", ...)
@@ -1470,7 +1462,6 @@ mp.observe_property("dropped-files", "native", function(_, val)
 	local current_vid = mp.get_property("path")
 	local is_playing = current_vid ~= nil and current_vid ~= ""
 	local playing_video = is_playing and is_playing_video()
-	local torrent_active = is_torrent_session_active()
 	local pref_langs = get_preferred_langs()
 
 	local current_vid_info = nil
@@ -1641,8 +1632,8 @@ mp.observe_property("dropped-files", "native", function(_, val)
 		end
 	end
 
-	-- 1. Handle External Audio Tracks (deduplicated; skipped if mpv-torr-stream handles active torrent audio)
-	if #audio_tracks_to_add > 0 and not torrent_active then
+	-- 1. Handle External Audio Tracks (deduplicated)
+	if #audio_tracks_to_add > 0 then
 		local existing_audio = {}
 		local tracks = mp.get_property_native("track-list") or {}
 		for i = 1, #tracks do
